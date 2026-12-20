@@ -29,8 +29,8 @@
     ['Montaj', 'Ritm, ovoz va yakun']
   ];
   document.querySelectorAll('.work-card').forEach((card, index) => {
-    if (card.querySelector('.work-timeline')) return;
-    const labels = index === 1 ? [['G‘oya', 'Bir tunlik bosim'], ['Sahna', 'Imtihon oldi'], ['Montaj', 'Ritm va urg‘u']] : index === 2 ? [['G‘oya', 'Savoldan boshlash'], ['Sahna', 'Diplom haqidagi hikoya'], ['Montaj', 'Ovozli yakun']] : workSteps;
+    if (card.querySelector('.work-timeline') || card.querySelector('.film-cover')) return;
+    const labels = card.querySelector('.diplom-cover') ? [['G‘oya', 'Savoldan boshlash'], ['Sahna', 'Diplom haqidagi hikoya'], ['Montaj', 'Ovozli yakun']] : workSteps;
     card.querySelector('p')?.insertAdjacentHTML('afterend', `<ol class="work-timeline" aria-label="Videoning tayyorlanish jarayoni">${labels.map((step, stepIndex) => `<li><span>${String(stepIndex + 1).padStart(2, '0')}</span><b>${step[0]}</b><small>${step[1]}</small></li>`).join('')}</ol>`);
   });
 
@@ -60,7 +60,7 @@
     cover.querySelector('.diplom-still')?.remove();
     cover.querySelector('.cover-bottom')?.remove();
     const preview = cover.querySelector('.diplom-preview');
-    if (preview) preview.innerHTML = `<small>HIKOYA / 03</small><strong>DIPLOM<br>HAQIDA</strong><span class="diplom-sheet"><b></b><b></b><b></b><b></b></span><i>${icon('play')}</i><em>QISQA VIDEO</em>`;
+    if (preview) preview.innerHTML = `<small>HIKOYA / 08</small><strong>DIPLOM<br>HAQIDA</strong><span class="diplom-sheet"><b></b><b></b><b></b><b></b></span><i>${icon('play')}</i><em>QISQA VIDEO</em>`;
   }
   const videoService = document.querySelector('[data-service="video"]');
   if (videoService) {
