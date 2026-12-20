@@ -1,16 +1,15 @@
 :root { --drive-glass: rgba(27,29,38,.65); --drive-line: rgba(239,242,255,.42); }
-.device-picker, .drive-wheel, .harbour-race, #harbour-map-start {
+.harbour-race, #harbour-map-start {
   -webkit-backdrop-filter: blur(17px) saturate(.65);
   backdrop-filter: blur(17px) saturate(.65);
 }
 .harbour-race button:hover, .harbour-race button:focus-visible {background:#f0f1f94d;}
-.harbour-race button:focus-visible, .device-options button:focus-visible {outline:2px solid #fff;outline-offset:2px;}
+.harbour-race button:focus-visible {outline:2px solid #fff;outline-offset:2px;}
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   :root { --drive-glass: rgb(47,49,59); }
 }
-.drive-hud[hidden], .drive-compass[hidden], .drive-controls[hidden],
-.drive-wheel[hidden], .drive-settings[hidden] { display: none; }
-.drive-hud, .drive-controls {
+.drive-hud[hidden], .drive-compass[hidden] { display: none; }
+.drive-hud {
   position: fixed;
   inset: 0;
   z-index: 7;
@@ -18,7 +17,7 @@
   color: white;
   font: 700 14px/1.2 Nunito, Arial, sans-serif;
 }
-.drive-compass, .drive-speed, .drive-pedals button {
+.drive-compass, .drive-speed {
   background: var(--drive-glass);
   border: 1px solid var(--drive-line);
   box-shadow: 0 3px 14px #0004;
@@ -51,55 +50,12 @@
 }
 .drive-speed strong { color: white; font-size: 22px; }
 .drive-speed span { color: #d2dfe6; }
-.drive-controls button {
-  pointer-events: auto; touch-action: none; -webkit-user-select: none; user-select: none;
-  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; color: white;
-}
-.drive-wheel {
-  --size: clamp(90px, 29vmin, 145px);
-  position: absolute; bottom: calc(14px + env(safe-area-inset-bottom));
-  left: calc(16px + env(safe-area-inset-left)); width: var(--size); height: var(--size);
-  display: grid; place-items: center; border-radius: 50%;
-  border: 8px solid #30333d; box-shadow: 0 0 0 2px #c0c2ca, inset 0 0 0 2px #9497a1, 0 4px 12px #0006;
-  background: var(--drive-glass); transform: rotate(var(--turn, 0deg));
-}
-.drive-wheel::before, .drive-wheel::after, .drive-wheel i { position: absolute; content: ''; }
-.drive-wheel::before { inset: 44% 0 0; background: #737783; clip-path: polygon(0 0,50% 20%,100% 0,100% 15%,60% 39%,55% 100%,45% 100%,40% 39%,0 15%); }
-.drive-wheel::after { top: -7px; width: 9%; height: 8px; background: #f5f6ff; border-radius: 2px; }
-.drive-wheel i { width: 23%; height: 23%; border-radius: 50%; background: #454953; border: 1px solid #c2c5cf; }
-.drive-pedals {
-  position: absolute; right: calc(16px + env(safe-area-inset-right));
-  bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; align-items: end; gap: 9px;
-}
-.drive-pedals button { border-radius: 15px; font: inherit; min-width: 52px; padding: 6px 10px; }
-.drive-pedals .drive-gas { height: clamp(64px, 20vmin, 90px); color: #f5f6ff; }
-.drive-pedals .drive-brake { height: clamp(48px, 14vmin, 66px); color: #f6f3f4; }
-.drive-pedals button.held { background: #616674bf; transform: translateY(2px); }
-.drive-settings small { grid-column: 1 / -1; }
-.drive-settings small:empty { display: none; }
 @media (orientation: landscape) and (max-height: 540px) {
   .drive-touch .touch-buttons .list { bottom: calc(30px + env(safe-area-inset-bottom)); min-height: 52px; }
   .drive-touch .touch-buttons .list button { height: 44px; padding-inline: 10px; font-size: 24px; }
   .drive-touch .menu-trigger, .drive-touch .map-trigger { right: env(safe-area-inset-right); }
 }
 
-.device-picker {
-  box-sizing: border-box; width: min(430px, calc(100vw - 32px)); max-height: calc(100dvh - 24px);
-  margin: auto; padding: clamp(20px,5vmin,36px); border: 1px solid var(--drive-line);
-  border-radius: 22px; background: var(--drive-glass); color: #f6f6fa;
-  box-shadow: 0 22px 90px #080b1699; font: 700 16px/1.45 Nunito, sans-serif;
-}
-.device-picker::backdrop {background: #10121a60; backdrop-filter: blur(8px) saturate(.70);}
-.device-picker h1 {font: 900 clamp(24px,5vmin,32px)/1.13 Nunito,sans-serif; margin: 0 0 18px;}
-.device-options {display:grid; grid-template-columns:1fr 1fr; gap:10px;}
-.device-options button {
-  display:grid; justify-items:start; gap:4px; text-align:left; min-height:86px; padding:14px;
-  border-radius:12px; border:1px solid var(--drive-line); background:#edf0ff14; color:#f8f8fb;
-  font: 900 18px/1.25 Nunito,sans-serif; cursor:pointer;
-}
-.device-options button:hover,.device-options button:focus-visible {background:#e7e9f1d9;color:#20222b;}
-.device-options small {font: 700 12px/1.35 Nunito,sans-serif;}
-.drive-pedals .drive-reverse {height:clamp(44px,13vmin,60px);color:#f3f4f8;}
 .harbour-race {
   position:absolute;top:calc(12px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));
   display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px;row-gap:2px;
@@ -116,10 +72,6 @@
 #harbour-map {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
 #harbour-map-start {position:absolute;transform:translate(-50%,-38%);background:var(--drive-glass);color:#fff;border:1px solid var(--drive-line);border-radius:1em;z-index:1001;padding:4px 8px;font:900 11px/1.1 Nunito,sans-serif;cursor:pointer;white-space:nowrap;}
 .map .map-container .player {z-index:1002;}
-@media(max-width:540px) {
-  .drive-pedals {gap:5px;right:calc(7px + env(safe-area-inset-right));}
-  .drive-pedals button {min-width:42px;padding-inline:6px;font-size:12px;}
-}
 @media(max-width:1040px) {
   .game:has(.harbour-race:not([hidden])) .notifications {top:calc(90px + env(safe-area-inset-top));}
 }

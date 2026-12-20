@@ -5,7 +5,7 @@ const CORNER = Math.PI * RADIUS / 2;
 export const LAP = 8 * STRAIGHT + 4 * CORNER;
 const wrap = (s, length) => (s % length + length) % length;
 const ramps = [
-  { side: -1, x: -9, shoreX: 0, shoreZ: -79 },
+  { side: -1, x: -9, shoreX: -4, shoreZ: -79 },
   { side: 1, x: 13, shoreX: 5, shoreZ: 73 }
 ];
 
@@ -270,7 +270,7 @@ export function setupBoardwalk(game,T) {
   const panel=document.querySelector('.harbour-race'), label=panel.querySelector('strong');
   const clock=panel.querySelector('output'), detail=panel.querySelector('small'), action=panel.querySelector('button');
   const start=startPosition(), sounds=game.world.areas.circuit.sounds;
-  let phase='idle',previous=0,progress=0,nextGate=1,epoch=0,previousPosition=null,best=0,finish=0,signal=0;
+  let phase='idle',previous=0,progress=0,nextGate=1,epoch=0,previousPosition=null,best=0,finish=0,signal=0,lastTick=0,reverse=0;
   try {best=Number(localStorage.getItem(bestKey))||0;}catch{}
   const underway=()=>phase==='countdown'||phase==='running';
   const canPlay=()=>game.reveal.step===2 && game.player.state===1 && !document.hidden &&
@@ -284,11 +284,11 @@ export function setupBoardwalk(game,T) {
     game.physicalVehicle.chassis.physical.body.wakeUp();
     game.view.focusPoint.isTracking=true;
   }
-  function end(completed) {
+  function end(completed,at=performance.now()) {
     for(const gate of course.gates)gate.setEnabled(false);
     phase=completed?'finished':'idle';
     if(completed) {
-      finish=performance.now()-epoch;sounds.finish.play();
+      finish=at-epoch;sounds.finish.play();
       if(!best||finish<best){best=finish;try{localStorage.setItem(bestKey,String(best))}catch{}}
     }
   }
@@ -314,7 +314,7 @@ export function setupBoardwalk(game,T) {
     if(panel.hidden){if(phase==='finished')phase='idle';return;}
     if(phase==='countdown'){
       const count=Math.ceil((3000-(now-epoch))/1000);
-      if(count<=0){phase='running';epoch=now;sounds.countdown2.play()}
+      if(count<=0){phase='running';epoch=now;lastTick=now;previous=locate(pos).s;progress=0;reverse=0;previousPosition={x:pos.x,z:pos.z};sounds.countdown2.play()}
       else{if(signal!==count){signal=count;sounds.countdown1.play()}show(clock,String(count));}
     }
     if(phase==='running'){
@@ -323,9 +323,14 @@ export function setupBoardwalk(game,T) {
       if(jump||at.offset>HALF_WIDTH+1.8||Math.abs(pos.y-course.deckY)>4){end(false);return;}
       const delta=wrap(at.s-previous+LAP/2,LAP)-LAP/2;
       progress+=delta; previous=at.s; previousPosition={x:pos.x,z:pos.z};
+      reverse=delta<0?reverse-delta:Math.max(0,reverse-delta*2);
       if(nextGate<4&&progress>=nextGate*LAP/4){sounds.checkpoint.play(nextGate);nextGate++;}
-      if(nextGate===4&&progress>=LAP-.05)end(true);
-      else {show(clock,formatTime(now-epoch));show(detail,progress < -3?'Teskari yo‘nalish':Math.min(99,Math.floor(Math.max(0,progress)/LAP*100))+'% · 1 aylana');}
+      if(nextGate===4&&progress>=LAP-.05){
+        // Interpolate the moment the line was crossed between this frame and the last one.
+        const over=delta>0?Math.min(1,(progress-(LAP-.05))/delta):0;
+        end(true,now-over*(now-lastTick));
+      }
+      else {lastTick=now;show(clock,formatTime(now-epoch));show(detail,(progress < -3||reverse>3)?'Teskari yo‘nalish':Math.min(99,Math.floor(Math.max(0,progress)/LAP*100))+'% · 1 aylana');}
     }
     if(phase==='idle'||phase==='finished'){
       show(label,phase==='finished'?'Marra!':'Bandargoh halqasi');

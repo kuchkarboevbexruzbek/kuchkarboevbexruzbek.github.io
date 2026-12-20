@@ -43,19 +43,12 @@
 
     
   <script type="module" src="device.js"></script>
-  <script type="module" crossorigin src="/3dworld/assets/index-dqk2MRTb.js?v=harbour-glass-1"></script>
+  <script type="module" crossorigin src="/3dworld/assets/index-dqk2MRTb.js?v=harbour-glass-3"></script>
   <link rel="modulepreload" crossorigin href="/3dworld/assets/dist-BiW6BJVu.js">
   <link rel="stylesheet" crossorigin href="/3dworld/assets/index-Le56nPbm.css">
-  <link rel="stylesheet" href="driving.css?v=harbour-glass-1">
+  <link rel="stylesheet" href="driving.css?v=harbour-glass-3">
 </head>
 <body>
-    <dialog id="drive-device" class="device-picker" aria-labelledby="drive-device-title">
-        <h1 id="drive-device-title">Qaysi qurilmada o‘ynaysiz?</h1>
-        <div class="device-options">
-            <button type="button" data-device="phone">Telefon<small>Rul yoki giroskop</small></button>
-            <button type="button" data-device="computer">Kompyuter<small>Klaviatura yoki geympad</small></button>
-        </div>
-    </dialog>
 
     <div class="js-fonts-loader fonts-loader">
         <div class="font nunito" data-font="400 20px Nunito"> </div>
@@ -76,14 +69,6 @@
                 <small></small><button type="button">Poygani boshlash</button>
             </div>
             <div class="drive-speed"><span>Tezlik</span> <strong>0</strong> km/soat</div>
-        </div>
-        <div class="drive-controls" role="group" aria-label="Mashinani boshqarish" hidden>
-            <button class="drive-wheel" type="button" aria-label="Burish uchun rulni aylantiring"><i></i></button>
-            <div class="drive-pedals">
-                <button class="drive-reverse" type="button" aria-label="Orqaga yurish">Orqaga</button>
-                <button class="drive-brake" type="button">Tormoz</button>
-                <button class="drive-gas" type="button">Gaz</button>
-            </div>
         </div>
 
         <!-- Touch buttons -->
@@ -259,16 +244,6 @@
                         <div class="js-content content options-content">
                             <div class="content-inner">
                                 <div class="title">Options</div>
-                                <div class="world-preferences">
-                                    <label for="drive-device-change">Qurilma</label>
-                                    <select id="drive-device-change"><option value="phone">Telefon</option><option value="computer">Kompyuter</option></select>
-                                </div>
-                                <div class="world-preferences drive-settings" hidden>
-                                    <label for="drive-mode">Boshqaruv</label>
-                                    <select id="drive-mode"><option value="wheel">Ekrandagi rul</option><option value="gyro">Giroskop</option></select>
-                                    <span>Ekran</span><button type="button" class="button">Gorizontal o‘ynash</button>
-                                    <small role="status"></small>
-                                </div>
                                 <div class="world-preferences"><label for="camera-mode">Kamera</label><button class="button js-camera-toggle" id="camera-mode" type="button">Orqadan</button><label for="music-select">Musiqa</label><select class="js-music-select" id="music-select" aria-label="Musiqani tanlash"><option>Sayohatni boshlang</option></select></div><table class="options">
                                     <tbody>
                                         <tr>

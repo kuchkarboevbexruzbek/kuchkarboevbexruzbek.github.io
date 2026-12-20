@@ -1,25 +1,9 @@
-const dialog = document.querySelector('#drive-device');
-const deviceSelect = document.querySelector('#drive-device-change');
-let device = null;
-const listeners = new Set();
+// Pick the control mode automatically: touch screens get the built-in touch controls, everything else keyboard/gamepad.
+const coarse = window.matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0;
+const device = coarse ? 'phone' : 'computer';
+document.documentElement.dataset.driveDevice = device;
+document.documentElement.classList.toggle('drive-touch', device === 'phone');
 
 export function onDeviceChoice(listener) {
-  listeners.add(listener);
-  if (device) listener(device);
+  listener(device);
 }
-
-function choose(value) {
-  device = value;
-  document.documentElement.dataset.driveDevice = value;
-  document.documentElement.classList.toggle('drive-touch', value === 'phone');
-  deviceSelect.value = value;
-  if (dialog.open) dialog.close();
-  for (const listener of listeners) listener(value);
-}
-
-dialog.addEventListener('cancel', event => event.preventDefault());
-for (const button of dialog.querySelectorAll('[data-device]')) {
-  button.addEventListener('click', () => choose(button.dataset.device));
-}
-deviceSelect.addEventListener('change', () => choose(deviceSelect.value));
-dialog.showModal();
