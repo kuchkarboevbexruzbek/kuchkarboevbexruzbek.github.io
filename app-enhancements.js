@@ -1,7 +1,4 @@
 (() => {
-  const aboutPortrait = document.querySelector('#men-haqimda img');
-  if (aboutPortrait) aboutPortrait.src = '/assets/bexruzbek-about-v2.png';
-
   const brandMark = document.querySelector('.brand-star');
   if (brandMark) {
     brandMark.innerHTML = '<img src="/assets/penguin.svg" alt="">';
@@ -92,5 +89,5 @@
   const telegram = document.querySelector('.contact-links .button.cream');
   if (telegram && !telegram.querySelector('.telegram-plane')) telegram.insertAdjacentHTML('beforeend', '<span class="telegram-plane" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 18-8-7 18-3-7zM11 14l4-4"/></svg></span>');
   const instagram = document.querySelector('.contact .instagram');
-  if (instagram && !instagram.querySelector('img')) instagram.insertAdjacentHTML('afterbegin', '<img src="/assets/bexruzbek-about-v2.png" alt="" width="30" height="30">');
+  if (instagram && !instagram.querySelector('img')) instagram.insertAdjacentHTML('afterbegin', '<img src="/assets/bexruzbek-about-v2.webp" alt="" width="30" height="30">');
 })();

@@ -198,7 +198,7 @@ function buildCourse(game,T) {
   const sign=document.createElement('canvas');sign.width=640;sign.height=80;
   const ink=sign.getContext('2d');ink.clearRect(0,0,640,80);
   ink.fillStyle='#ffffff';ink.shadowColor='#141520';ink.shadowBlur=3;ink.textAlign='center';ink.textBaseline='middle';ink.font='bold 48px sans-serif';
-  ink.fillText('BANDARGOH',320,41);
+  ink.fillText(window.portfolioText?.('BANDARGOH')??'BANDARGOH',320,41);
   const signTexture=new T.CanvasTexture(sign);signTexture.colorSpace=T.srgb;
   const lettering=new T.Basic({map:signTexture,transparent:true,depthWrite:false});
   for(const side of [-1,1]) {
