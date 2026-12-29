@@ -40,3 +40,5 @@
 @media(max-width:760px){.footer-links{row-gap:12px}}
 .contact .contact-links .button{margin:0;min-height:54px;padding:12px 20px;font-size:12px}
 @media(max-width:760px){.contact .contact-links{flex-direction:column;align-items:stretch}.contact .contact-links .button{justify-content:flex-start}.contact .contact-links .button>span{margin-left:auto}}
+.contact .contact-links{margin-top:26px}
+.contact .contact-links .button.github{font-size:12px}
