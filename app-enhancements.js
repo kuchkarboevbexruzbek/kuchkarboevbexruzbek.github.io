@@ -37,9 +37,6 @@
     const demo = videoService.querySelector('.video-demo');
     if (demo) demo.insertAdjacentHTML('beforeend', '<span class="story-card story-card-one">SAHNA<br>01</span><span class="story-card story-card-two">HARAKAT<br>02</span><span class="story-orbit"></span>');
   }
-
-  const contactLinks = document.querySelector('.contact-links');
-  if (contactLinks && !contactLinks.querySelector('.github')) contactLinks.insertAdjacentHTML('beforeend', '<a class="button outline github" href="https://github.com/kuchkarboevbexruzbek" target="_blank" rel="noopener noreferrer">GitHub · kuchkarboevbexruzbek <span>↗︎</span></a>');
 })();
 
 // Purposeful local enhancements: comparisons, proof of work and accessible micro-interactions.
@@ -86,8 +83,4 @@
     });
     portrait.addEventListener('pointerleave', () => { portrait.style.setProperty('--tilt-x', '0deg'); portrait.style.setProperty('--tilt-y', '0deg'); });
   }
-  const telegram = document.querySelector('.contact-links .button.cream');
-  if (telegram && !telegram.querySelector('.telegram-plane')) telegram.insertAdjacentHTML('beforeend', '<span class="telegram-plane" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 18-8-7 18-3-7zM11 14l4-4"/></svg></span>');
-  const instagram = document.querySelector('.contact .instagram');
-  if (instagram && !instagram.querySelector('img')) instagram.insertAdjacentHTML('afterbegin', '<img src="/assets/bexruzbek-about-v2.webp" alt="" width="30" height="30">');
 })();
